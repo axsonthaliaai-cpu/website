@@ -83,7 +83,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 /* feature visuals: six tiny live scenes, all the same size; they play only while on screen */
 .fc .vis{height:150px;border-radius:14px;background:#111113;border:1px solid #232326;overflow:hidden;position:relative;display:grid;place-items:center}
 .fc:not(:hover):not(.live) .vis *,.fc:not(:hover):not(.live) .vis *::before,.fc:not(:hover):not(.live) .vis *::after{animation:none!important} /* still until hovered (phones: while on screen) */
-.fc .v1 .ty{width:88px}
+.fc .v1 .ty{width:var(--tw,96px)}
 .v6 .pk{opacity:0}.v4 .rip{opacity:0}.v2 .seg3 span:nth-child(2){color:#111}
 .fc .vis .sk{display:block;height:5px;border-radius:3px;background:#3A3A3C}
 .fc .vis .skw{background:#fff}
@@ -92,7 +92,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .v1 .tg{justify-self:center;display:flex;align-items:center;gap:7px;background:#fff;color:#111;border-radius:9px;height:30px;padding:0 12px;font:600 12.5px Archivo,sans-serif}
 .v1 .tg svg{width:14px;height:14px}.v1 .ty{display:inline-block;overflow:hidden;white-space:nowrap;width:0;animation:ty 6s steps(14) infinite}
 .v1 .cr{width:1.5px;height:13px;background:#111;animation:cr .8s steps(1) infinite}
-@keyframes ty{0%,4%{width:0}26%,86%{width:88px}96%,100%{width:0}}@keyframes cr{50%{opacity:0}}
+@keyframes ty{0%,4%{width:0}26%,86%{width:var(--tw,96px)}96%,100%{width:0}}@keyframes cr{50%{opacity:0}}
 .v1 .mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .v1 .mc{display:grid;gap:5px;align-content:start;padding:8px;border-radius:7px;border:1px solid #2A2A2E;animation:mcf 6s infinite}
 .v1 .mc i{display:block;height:20px;border-radius:4px;background:#26262A}.v1 .mc .sk:last-child{width:60%}
@@ -145,7 +145,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 @keyframes p2{0%{transform:none;opacity:0}10%{opacity:1}45%{transform:translate(-78px,10px)}50%{transform:translate(-80px,10px)}90%{transform:none;opacity:1}100%{opacity:0}}
 @keyframes p3{0%{transform:none;opacity:0}10%{opacity:1}45%{transform:translate(10px,34px)}50%{transform:translate(10px,36px)}90%{transform:none;opacity:1}100%{opacity:0}}
 @keyframes bx{0%,40%,60%,100%{border-color:#3A3A3C}48%{border-color:#8E8E93}}
-@media (prefers-reduced-motion:reduce){.fc .vis *{animation:none!important}.v1 .ty{width:88px}}
+@media (prefers-reduced-motion:reduce){.fc .vis *{animation:none!important}.v1 .ty{width:var(--tw,96px)}}
 .beta{display:inline-block;vertical-align:middle;margin-left:8px;font:600 10px/1 Archivo,sans-serif;font-stretch:100%;letter-spacing:.08em;padding:4px 6px;border-radius:5px;border:1px solid #3A3A3C;color:#C7C7CC}
 @media(max-width:900px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.fgrid{grid-template-columns:minmax(0,1fr)}}
@@ -608,6 +608,9 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 
 /* feature scenes play only while on screen */
 if(matchMedia('(hover: none)').matches){const io2=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('live',e.isIntersecting)),{threshold:.6});document.querySelectorAll('.fgrid .fc').forEach(c=>io2.observe(c))}
+
+/* topic chip: animate to the word's real width (fonts differ per device) */
+{const fitTy=()=>document.querySelectorAll('.v1 .ty').forEach(t=>{const c=t.cloneNode(true);c.style.cssText='position:absolute;visibility:hidden;width:auto;animation:none';t.parentNode.appendChild(c);t.style.setProperty('--tw',Math.ceil(c.getBoundingClientRect().width)+2+'px');c.remove()});fitTy();document.fonts&&document.fonts.ready.then(fitTy);addEventListener('resize',fitTy)}
 
 /* email capture: sends the address to a private list (FORM_URL), then says thanks */
 const KIT_FORM='10295802'; // Kit form id (the number in the form's embed code); empty = not saving yet
