@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22%3E%3Crect x=%2212%22 y=%2217%22 width=%2272%22 height=%2216%22 rx=%223%22/%3E%3Crect x=%2212%22 y=%2240%22 width=%2250%22 height=%2216%22 rx=%223%22/%3E%3Crect x=%2212%22 y=%2263%22 width=%2254%22 height=%2216%22 rx=%223%22/%3E%3C/svg%3E"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're in · Attention</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:Archivo;src:url(../fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}</style>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;background:#111;color:#F2F2F3;font:17px/1.55 Archivo,system-ui,sans-serif}
+nav{padding:16px max(5vw,20px)}
+nav a{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-stretch:125%;font-weight:600;font-size:22px}
+main{display:grid;place-items:center;padding:24px max(5vw,20px) 64px}
+.card{width:min(560px,100%);text-align:center;display:grid;justify-items:center;gap:18px}
+.ck{width:72px;height:72px;border-radius:22px;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 8px rgba(255,255,255,.08),0 0 80px rgba(255,255,255,.25);animation:pop .6s cubic-bezier(.2,1.5,.4,1) both}
+.ck svg{width:38px;height:38px;stroke:#111;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ck path{stroke-dasharray:22;stroke-dashoffset:22;animation:draw .45s .45s ease-out forwards}
+h1{margin:6px 0 0;font-stretch:125%;font-weight:600;letter-spacing:-.02em;line-height:1.05;font-size:clamp(38px,7vw,56px)}
+.sub{margin:0;color:#A1A1A6;font-size:19px;max-width:30ch}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:8px;height:52px;padding:0 22px;border-radius:14px;background:#fff;color:#111;text-decoration:none;font-weight:600;font-size:17px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn svg{width:20px;height:20px}
+ol{list-style:none;counter-reset:s;padding:0;margin:14px 0 0;width:100%;display:grid;gap:8px;text-align:left}
+ol li{counter-increment:s;display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid #2A2A2E;border-radius:14px;background:#161618;color:#C7C7CC;font-size:15.5px}
+ol li::before{content:counter(s);flex:0 0 28px;height:28px;border-radius:8px;display:grid;place-items:center;background:#232326;color:#fff;font-weight:600;font-size:14px}
+code{font-size:.92em;background:#232326;padding:1px 6px;border-radius:5px;color:#fff}
+.note{color:#6E6E73;font-size:14px;margin:6px 0 0}
+footer{padding:20px max(5vw,20px);color:#6E6E73;font-size:13px;text-align:center}footer a{color:inherit}
+.rv{opacity:0;transform:translateY(10px);filter:blur(6px);animation:rise .6s ease-out forwards}
+@keyframes pop{from{transform:scale(.6);opacity:0}}@keyframes draw{to{stroke-dashoffset:0}}@keyframes rise{to{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.rv{opacity:1;transform:none;filter:none}.ck path{stroke-dashoffset:0}}
+</style></head><body>
+<nav><a href="../"><svg width="28" height="28" viewBox="0 0 96 96" fill="currentColor"><rect x="12" y="17" width="72" height="16" rx="3"/><rect x="12" y="40" width="50" height="16" rx="3"/><rect x="12" y="63" width="54" height="16" rx="3"/></svg>attention</a></nav>
+<main><div class="card">
+<div class="ck"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></div>
+<h1 class="rv" style="animation-delay:.25s">You're in.</h1>
+<p class="sub rv" style="animation-delay:.35s">Your email is confirmed. Here's Attention.</p>
+<a class="btn rv" style="animation-delay:.45s" href="https://github.com/axsonthaliaai-cpu/attention-extension" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>Get Attention</a>
+<ol class="rv" style="animation-delay:.6s">
+<li><span>On the page that opens, press <b>Code</b>, then <b>Download ZIP</b>, and unzip it.</span></li>
+<li><span>In Chrome, open <code>chrome://extensions</code> and turn on <b>Developer mode</b>.</span></li>
+<li><span>Press <b>Load unpacked</b> and pick the unzipped folder. Pin Attention to your toolbar.</span></li>
+</ol>
+<p class="note rv" style="animation-delay:.75s">Attention is on its way to the Chrome Web Store. We'll email you once it's there, so it's one click.</p>
+</div></main>
+<footer>&copy; 2026 Akash Sonthalia &middot; <a href="../privacy/">Privacy</a></footer>
+</body></html>
