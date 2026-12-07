@@ -604,6 +604,8 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
     // once in, hand the element back to its own hover motion
     setTimeout(()=>{e.classList.remove('rv','rin','pop');e.style.removeProperty('--d')},1400+(parseFloat(e.style.getPropertyValue('--d'))||0))}),{rootMargin:'0px 0px -10% 0px'});
   groups.flat().forEach(e=>io.observe(e));
+  /* at the very bottom of the page nothing can scroll higher: show whatever is still waiting */
+  const endChk=()=>{if(innerHeight+scrollY>=document.documentElement.scrollHeight-80)groups.flat().forEach(e=>{if(e.classList.contains('rv')&&!e.classList.contains('rin')){io.unobserve(e);e.classList.add('rin')}})};addEventListener('scroll',endChk,{passive:true});
 }
 
 /* feature scenes play only while on screen */
