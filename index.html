@@ -166,7 +166,19 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .getlink button:hover{transform:translateX(2px)}.getlink button svg{width:16px;height:16px}
 .getlink.err{border-color:#8E8E93;animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.getlink.sent{border-color:#3A3A3C}
+.getlink{position:relative}
+.getlink button.busy{pointer-events:none}.getlink button.busy svg{animation:glspin .7s linear infinite}
+@keyframes glspin{to{transform:rotate(360deg)}}
+.glok{position:absolute;inset:4px;display:flex;align-items:center;gap:12px;padding:0 14px;border-radius:11px;background:#fff;color:#111;text-align:left;opacity:0;transform:scale(.94);pointer-events:none;transition:opacity .35s ease,transform .5s cubic-bezier(.2,1.4,.4,1)}
+.glok .ck{flex:0 0 26px;width:26px;height:26px;stroke:#111;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.glok .ck circle{stroke-dasharray:66;stroke-dashoffset:66}.glok .ck path{stroke-dasharray:16;stroke-dashoffset:16}
+.gltx{display:grid;min-width:0;line-height:1.25}.gltx b{font:700 15px Archivo,sans-serif}.gltx span{font-size:13px;color:#545458;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.getlink.sent{border-color:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.12),0 0 60px rgba(255,255,255,.28);animation:glpulse 1.2s ease-out}
+.getlink.sent input,.getlink.sent>button{visibility:hidden}
+.getlink.sent .glok{opacity:1;transform:none;pointer-events:auto}
+.getlink.sent .ck circle{transition:stroke-dashoffset .5s .15s ease-out;stroke-dashoffset:0}.getlink.sent .ck path{transition:stroke-dashoffset .35s .6s ease-out;stroke-dashoffset:0}
+@keyframes glpulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.5),0 0 0 rgba(255,255,255,0)}100%{box-shadow:0 0 0 6px rgba(255,255,255,.12),0 0 60px rgba(255,255,255,.28)}}
+.glnote a{color:#A1A1A6;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .glnote{margin:-6px 0 0;color:#6E6E73;font-size:13px}
 
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border-radius:12px;font:600 16px Archivo,sans-serif;text-decoration:none;cursor:pointer;border:1px solid #3A3A3C;background:transparent;color:#fff;transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
@@ -279,6 +291,7 @@ footer{max-width:1200px;margin:0 auto;padding:clamp(48px,6vw,80px) max(4vw,16px)
     <form class="getlink" id="getlink" novalidate>
       <input type="email" name="email" id="em" placeholder="Your email" autocomplete="email" required aria-label="Your email">
       <button type="button">Get the link <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <div class="glok" aria-live="polite"><svg class="ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.2 12.4l3.2 3.2 6.4-6.6"/></svg><div class="gltx"><b>Check your inbox</b><span id="glto"></span></div></div>
     </form>
     <p class="glnote" id="glnote">We'll email you the link. No spam.</p>
     <button class="topic" id="here" title="Try another topic"><span class="tl">Topic</span><svg class="i"><use href="#tag"/></svg><b id="q"></b><i class="caret"></i></button>
@@ -621,10 +634,12 @@ const FORM_FIELD='email_address';
 {const g=id=>document.getElementById(id),f=g('getlink'),em=g('em'),note=g('glnote');
  const go=async ev=>{if(ev)ev.preventDefault();const v=em.value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){f.classList.remove('err');void f.offsetWidth;f.classList.add('err');note.textContent='That email doesn\'t look right.';em.focus();return}
-  const b=f.querySelector('button');b.disabled=true;
+  const b=f.querySelector('button'),lbl=b.innerHTML;b.disabled=true;b.classList.add('busy');b.innerHTML='Sending <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/></svg>';
   try{if(FORM_URL){const d=new FormData();d.append(FORM_FIELD,v);await Promise.race([fetch(FORM_URL,{method:'POST',mode:'no-cors',body:d}),new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),10000))])}
-   f.classList.add('sent');em.value='';em.disabled=true;b.innerHTML='Done';note.textContent='Almost done! Check '+v+' and confirm to get the link.'}
-  catch(e){b.disabled=false;note.textContent='Something went wrong. Please try again.'}};
+   g('glto').textContent='Tap the link we sent to '+v;f.classList.add('sent');em.value='';em.disabled=true;b.classList.remove('busy');b.innerHTML=lbl;
+   note.innerHTML='Not there in a minute? Check spam, or <a id="glre">use another email</a>.';
+   g('glre').onclick=()=>{f.classList.remove('sent');em.disabled=false;b.disabled=false;note.textContent='We\'ll email you the link. No spam.';em.focus()}}
+  catch(e){b.disabled=false;b.classList.remove('busy');b.innerHTML=lbl;f.classList.remove('err');void f.offsetWidth;f.classList.add('err');note.textContent='Something went wrong. Please try again.'}};
  f.addEventListener('submit',go);f.querySelector('button').addEventListener('click',go);em.addEventListener('keydown',e=>{if(e.key==='Enter')go(e)});
  em.addEventListener('input',()=>{f.classList.remove('err');note.textContent='We\'ll email you the link. No spam.'})}
 </script>
